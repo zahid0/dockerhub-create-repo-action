@@ -1,0 +1,58 @@
+name: "Create Docker Hub Repository"
+description: "Creates a Docker Hub repository if it does not already exist. Idempotent — safe to call on every workflow run."
+author: "your-org"
+
+branding:
+  icon: "package"
+  color: "blue"
+
+inputs:
+  dockerhub_username:
+    description: "Docker Hub username used to authenticate (generate a token at hub.docker.com → Account Settings → Security)."
+    required: true
+
+  dockerhub_token:
+    description: "Docker Hub Personal Access Token (PAT) with Read/Write permissions."
+    required: true
+
+  namespace:
+    description: "Docker Hub namespace (your username or organisation name) that owns the repository."
+    required: true
+
+  repository:
+    description: "Repository name to create (e.g. my-app)."
+    required: true
+
+  description:
+    description: "Short description shown on the Docker Hub repository page (max 100 chars)."
+    required: false
+    default: ""
+
+  full_description:
+    description: "Long description / README content for the repository (Markdown supported)."
+    required: false
+    default: ""
+
+  is_private:
+    description: "Set to 'true' to create a private repository. Defaults to 'false' (public)."
+    required: false
+    default: "false"
+
+  registry:
+    description: "Registry hostname. Almost always 'docker.io'."
+    required: false
+    default: "docker.io"
+
+outputs:
+  created:
+    description: "'true' if the repository was created by this action, 'false' if it already existed."
+
+  repository_url:
+    description: "Full URL to the Docker Hub repository page."
+
+  already_existed:
+    description: "'true' if the repository already existed before this action ran."
+
+runs:
+  using: "node20"
+  main: "dist/index.js"

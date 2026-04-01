@@ -1,0 +1,21 @@
+name: Publish Action
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  publish:
+    name: Publish to GitHub Marketplace
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write      # required to read the release and its assets
+      id-token: write      # required by publish-immutable-action for OIDC signing
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Publish immutable action
+        uses: actions/publish-immutable-action@0.0.4
